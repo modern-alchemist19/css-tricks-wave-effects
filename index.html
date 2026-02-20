@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Files – Embedded View</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      min-height: 100vh;
+    }
+    header {
+      padding: 1rem 1.5rem;
+      background: #16213e;
+      border-bottom: 1px solid #0f3460;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .nav a {
+      display: inline-block;
+      padding: 0.4rem 0.75rem;
+      background: #0f3460;
+      color: #eee;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .nav a:hover {
+      background: #e94560;
+    }
+    .nav a.active {
+      background: #e94560;
+    }
+    .frames {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .row-1 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .frame-block {
+      background: #16213e;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #0f3460;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .frame-block h2 {
+      margin: 0;
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #0f3460;
+      flex-shrink: 0;
+    }
+    .frame-block iframe {
+      display: block;
+      width: 100%;
+      flex: 1;
+      min-height: 340px;
+      border: none;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- <header>
+    <h1>HTML files – embedded windows</h1>
+    <nav class="nav">
+      <a href="#wave-button">Wave button</a>
+      <a href="#wave-circle">Wave circle</a>
+      <a href="#background-wave">Background wave</a>
+      <a href="#buring-bubbles">Buring bubbles</a>
+      <a href="#floating-boat">Floating boat</a>
+    </nav>
+  </header> -->
+
+  <main class="frames">
+    <div class="row-1">
+      <section class="frame-block" id="wave-button">
+        <h2>Wave button</h2>
+        <iframe src="wave%20button.html" title="Wave button"></iframe>
+      </section>
+      <section class="frame-block" id="wave-circle">
+        <h2>Wave circle</h2>
+        <iframe src="wave%20circle.html" title="Wave circle"></iframe>
+      </section>
+      <section class="frame-block" id="background-wave">
+        <h2>Background wave</h2>
+        <iframe src="background%20wave.html" title="Background wave"></iframe>
+      </section>
+    </div>
+    <div class="row-2">
+      <section class="frame-block" id="buring-bubbles">
+        <h2>Buring bubbles</h2>
+        <iframe src="buring%20bubbles.html" title="Buring bubbles"></iframe>
+      </section>
+      <section class="frame-block" id="floating-boat">
+        <h2>Floating boat</h2>
+        <iframe src="floating%20boat.html" title="Floating boat"></iframe>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

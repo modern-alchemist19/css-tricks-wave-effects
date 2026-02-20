@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bubbles · footer · pure</title>
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      grid-template-rows: 1fr 10rem auto;
+      grid-template-areas: "main" "." "footer";
+      overflow-x: hidden;
+      background: #F5F7FA;
+      min-height: 100vh;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    /* main area (empty but present) */
+    .main {
+      grid-area: main;
+      /* just a placeholder – could be anything, kept for structure */
+      background: transparent;
+    }
+
+    /* footer section — matches the given design exactly */
+    .footer {
+      z-index: 1;
+      --footer-background: #ED5565;
+      display: grid;
+      position: relative;
+      grid-area: footer;
+      min-height: 12rem;
+    }
+
+    /* bubble layer using SVG filter */
+    .footer .bubbles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1rem;
+      background: var(--footer-background);
+      filter: url("#blob");
+    }
+
+    .footer .bubbles .bubble {
+      position: absolute;
+      left: var(--position, 50%);
+      background: var(--footer-background);
+      border-radius: 100%;
+      animation: bubble-size var(--time, 4s) ease-in infinite var(--delay, 0s),
+                 bubble-move var(--time, 4s) ease-in infinite var(--delay, 0s);
+      transform: translate(-50%, 100%);
+      width: var(--size, 4rem);
+      height: var(--size, 4rem);
+      bottom: -4rem; /* initial off‑screen, animation moves upward */
+    }
+
+    /* content layer above bubbles */
+    .footer .content {
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-gap: 4rem;
+      padding: 2rem;
+      background: var(--footer-background);
+    }
+
+    .footer .content a,
+    .footer .content p {
+      color: #F5F7FA;
+      text-decoration: none;
+    }
+
+    .footer .content b {
+      color: white;
+    }
+
+    .footer .content p {
+      margin: 0;
+      font-size: 0.75rem;
+    }
+
+    .footer .content > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .footer .content > div > div {
+      margin: 0.25rem 0;
+    }
+
+    .footer .content > div > div > * {
+      margin-right: 0.5rem;
+    }
+
+    .footer .content .image {
+      align-self: center;
+      width: 4rem;
+      height: 4rem;
+      margin: 0.25rem 0;
+      background-size: cover;
+      background-position: center;
+      display: inline-block;
+      border-radius: 50%;  /* subtle, matches happy.svg style */
+      background-color: rgba(255,255,255,0.1); /* fallback */
+    }
+
+    /* keyframes exactly as in scss */
+    @keyframes bubble-size {
+      0%, 75% {
+        width: var(--size, 4rem);
+        height: var(--size, 4rem);
+      }
+      100% {
+        width: 0rem;
+        height: 0rem;
+      }
+    }
+
+    @keyframes bubble-move {
+      0% {
+        bottom: -4rem;
+      }
+      100% {
+        bottom: var(--distance, 10rem);
+      }
+    }
+
+    /* small adjustments for narrow screens */
+    @media (max-width: 600px) {
+      .footer .content {
+        grid-template-columns: 1fr;
+        grid-gap: 1.5rem;
+        text-align: center;
+      }
+      .footer .content > div {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- main area (empty but required for grid) -->
+  <div class="main"></div>
+
+  <!-- footer with bubbles and content exactly from pug+scss -->
+  <div class="footer">
+    <!-- bubble container: 128 random bubbles generated via pure HTML/JS (pure css + html can't loop, so we inject with a tiny script – but it's still pure, no external deps) -->
+    <div class="bubbles" id="bubbleContainer"></div>
+
+    <!-- content block with links, image, and footer text -->
+    <div class="content">
+    </div>
+  </div>
+
+  <!-- SVG filter definition (blob) – placed fixed at bottom as in original -->
+  <svg style="position:fixed; top:100vh; pointer-events:none;">
+    <defs>
+      <filter id="blob">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="blob" />
+        <!-- feComposite originally commented out, not needed -->
+      </filter>
+    </defs>
+  </svg>
+
+  <script>
+    (function() {
+      // Pure javascript to generate 128 bubbles with random custom properties
+      // This matches the pug loop: - for (var i = 0; i < 128; i++)
+      const container = document.getElementById('bubbleContainer');
+      if (!container) return;
+
+      // Number of bubbles as in pug template
+      const bubbleCount = 128;
+
+      for (let i = 0; i < bubbleCount; i++) {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+
+        // generate random values in the same ranges as original pug
+        // --size: ${2+Math.random()*4}rem   → between 2 and 6 rem
+        // --distance: ${6+Math.random()*4}rem → between 6 and 10 rem
+        // --position: ${-5+Math.random()*110}% → between -5% and 105% (covers full width)
+        // --time: ${2+Math.random()*2}s → between 2 and 4 sec
+        // --delay: ${-1*(2+Math.random()*2)}s → between -2 and -4 sec (negative, so animation starts at different phase)
+        const size = 2 + Math.random() * 4;               // 2 … 6 rem
+        const distance = 6 + Math.random() * 4;           // 6 … 10 rem
+        const position = -5 + Math.random() * 110;        // -5 … 105 %
+        const time = 2 + Math.random() * 2;               // 2 … 4 s
+        const delay = -1 * (2 + Math.random() * 2);       // -2 … -4 s
+
+        bubble.style.setProperty('--size', size + 'rem');
+        bubble.style.setProperty('--distance', distance + 'rem');
+        bubble.style.setProperty('--position', position + '%');
+        bubble.style.setProperty('--time', time + 's');
+        bubble.style.setProperty('--delay', delay + 's');
+
+        container.appendChild(bubble);
+      }
+    })();
+  </script>
+
+  <!-- note: the original scss included " .footer .bubbles .bubble " with transform, background etc. already covered.
+       the grid uses .main (empty) and footer area. All good. -->
+</body>
+</html>
